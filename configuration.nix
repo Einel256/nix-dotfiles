@@ -11,4 +11,6 @@
   ];
 
   system.stateVersion = "26.05";
+
+  home-manager.backupFileExtension = "backup";
 }

@@ -1,0 +1,3 @@
+[hooks]
+started = "noctalia msg templates-apply"
+wallpaper_changed = "logger -t noctalia-hooks \"Wallpaper on $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""

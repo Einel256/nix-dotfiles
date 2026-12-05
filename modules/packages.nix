@@ -11,6 +11,8 @@
     zsh-autosuggestions
     zsh-completions
 
+    cava
+    zoxide
     eza
     fzf
     kitty
@@ -30,6 +32,7 @@
 
     rsync
     tree
+    btop
     htop
     tldr
     bat
@@ -37,6 +40,8 @@
     localsend
     pay-respects
     lazygit
+    cmake
+    ninja
     cargo-watch
     yazi
 
