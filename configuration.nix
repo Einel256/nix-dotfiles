@@ -1,4 +1,8 @@
-{ umbriel, noctalia, spicetify-nix, ... }:
+{
+  umbriel,
+  noctalia,
+  spicetify-nix,
+... }:
 
 {
   imports = [

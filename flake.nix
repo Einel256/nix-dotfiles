@@ -13,7 +13,7 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-  };
+     };
 
   outputs = {
     self,

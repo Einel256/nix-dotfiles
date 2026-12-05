@@ -1,3 +1,3 @@
 [hooks]
 started = "noctalia msg templates-apply"
-wallpaper_changed = "logger -t noctalia-hooks \"Wallpaper on $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""
+wallpaper_changed = "sh -c 'test -n \"$1\" && test -f \"$1\" && kde-material-you-colors --file \"$1\" --dark --manual-fetch' _ \"$NOCTALIA_WALLPAPER_PATH\""

@@ -17,13 +17,12 @@
 
   # ─── Qt ──────────────────────────────────────────────
   home.packages = with pkgs; [
-    qt6Packages.qt6ct
     kdePackages.knewstuff
     python313Packages.kde-material-you-colors
   ];
 
   home.sessionVariables = {
-  QT_QPA_PLATFORMTHEME = "qt6ct";
+  QT_QPA_PLATFORMTHEME = "kde";
   };
   # ─── Shell ─────────────────────────────────────────
   programs.zsh = {

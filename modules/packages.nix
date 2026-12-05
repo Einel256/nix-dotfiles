@@ -2,7 +2,7 @@
 
 {
   nixpkgs.config.allowUnfree = true;
-
+  programs.nix-ld.enable = true;
   environment.systemPackages = with pkgs; [
     qt6Packages.fcitx5-configtool
 
@@ -44,6 +44,7 @@
     ninja
     cargo-watch
     yazi
+    efibootmgr
 
     unzip
     ncdu

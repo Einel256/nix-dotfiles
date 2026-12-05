@@ -50,8 +50,8 @@
 "Mod+Shift+J" = "window-move-down"
 "Mod+Shift+K" = "window-move-up"
 "Mod+Shift+L" = "window-move-right"
-"Mod+Alt+WheelDown" =  { action = "window-focus-left", cooldown_ms = 150 }
-"Mod+Alt+WheelUp" =  { action = "window-focus-right", cooldown_ms = 150 }
+"Mod+Alt+WheelUp" =  { action = "window-focus-left", cooldown_ms = 150 }
+"Mod+Alt+WheelDown" =  { action = "window-focus-right", cooldown_ms = 150 }
 "Ctrl+Mod+Left" = "workspace-previous"
 "Ctrl+Mod+Right" = "workspace-next"
 "Mod+Page_Down" = "workspace-next"
