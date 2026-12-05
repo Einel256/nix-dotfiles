@@ -1,0 +1,426 @@
+# ─── Meta ───────────────────────────────────────────────────────
+[[ $- != *i* ]] && return
+
+# ─── Environment & PATH ──────────────────────────────
+typeset -U path PATH
+path=(
+  /run/current-system/sw/bin/zsh
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  /sbin
+  /usr/sbin
+  $path
+)
+
+export QT_QPA_PLATFORMTHEME=qt5ct
+export GTK_IM_MODULE=fcitx5
+export QT_IM_MODULE=fcitx5
+export XMODIFIERS=@im=fcitx5
+export BAT_THEME="base16"
+export SUDO_PROMPT="$(tput setaf 1 bold)Passsss!!:$(tput sgr0)"
+# ─── History ─────────────────────────────────────────────────────
+HISTSIZE=100000
+SAVEHIST=100000
+HISTFILE="${HOME}/.zsh_history"
+
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt HIST_IGNORE_SPACE  # 頭にスペースを付けたコマンドは履歴に残さない
+
+# ─── Zsh Options ─────────────────────────────────────────────────
+setopt AUTO_MENU
+setopt LIST_AMBIGUOUS
+setopt NO_CASE_GLOB
+setopt AUTO_CD
+setopt EXTENDED_GLOB
+setopt NULL_GLOB
+
+# ─── Keybinds & Input Method ─────────────────────────────────────
+bindkey -e
+
+# ↑↓ で入力済みプレフィックスに一致する履歴を検索
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# ─── Zinit Plugin Manager ────────────────────────────────────────
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+if [[ ! -d "$ZINIT_HOME" ]]; then
+    mkdir -p "$(dirname "$ZINIT_HOME")"
+    git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+fi
+source "${ZINIT_HOME}/zinit.zsh"
+
+# (プラグインより先に設定する必要がある)
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_USE_ASYNC=true
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#737994"
+
+zinit light zsh-users/zsh-completions
+zinit light Aloxaf/fzf-tab
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-syntax-highlighting
+
+# ─── Completion Engine Setup ─────────────────────────────────────
+autoload -Uz compinit
+# ダンプが24時間以上古い(または無い)ならフル実行、新しければ高速モード
+if [[ -n "${HOME}/.zcompdump(#qN.mh+24)" ]]; then
+    compinit -C
+else
+    compinit -d "${HOME}/.zcompdump"
+fi
+zinit cdreplay -q
+
+# Completion Styling
+zstyle ':completion:*' matcher-list 'm:{A-Za-z}={A-Za-z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' menu select
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':fzf-tab:*' fzf-flags --height=17 --preview-window=right:50%:border:right
+
+# ─── External Tools Initializations ──────────────────────────────
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh --cmd cd)"
+
+# ─── Aliases ─────────────────────────────────────────────────────
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza --icons --color=always'
+    alias ll='eza --icons --color=always -l'
+    alias la='eza --icons --color=always -a'
+    alias lla='eza --icons --color=always -la'
+    alias lt='eza --icons --color=always -a --tree --level=1'
+fi
+
+alias cls='clear'
+alias grep='grep --color=auto'
+alias bat='bat --paging=never'
+alias lzg='lazygit'
+alias lzd='lazydocker'
+alias bonsai='cbonsai -l -i -w 1'
+alias clock='tock --color 255 --military --center'
+alias diff='kitty +kitten diff'
+alias aqua='asciiquarium'
+alias matrix='cmatrix -C blue'
+alias myip='curl https://ipinfo.io'
+alias reload='exec zsh'
+alias msolve='systemctl --user restart pipewire pipewire-pulse wireplumber'
+alias pdf='tdf'
+alias math='_study_open Math'
+alias japanese='_study_open Japanese'
+alias physics='_study_open Physics'
+alias kbd="hyprctl getoption input:kb_layout -j | grep -q '\"str\": \"us\"' && hyprctl eval 'input:kb_layout = jp' || hyprctl eval 'input:kb_layout = us'"
+alias fastfetch='fastfetch --config'
+alias help='tldr'
+alias cat='bat'
+alias ansi='for i in {0..15}; do printf "\e[48;5;${i}m  %02d  \e[0m" "$i"; [ $(((i + 1) % 8)) -eq 0 ] && echo; done'
+# Media Conversion Aliases
+alias wav='for f in *.*; do [[ "$f" == *.wav ]] && continue; [[ -f "$f" ]] && ffmpeg -i "$f" -map_metadata 0 -fflags +bitexact -ar 48000 -ac 2 -acodec pcm_s16le "${f%.*}.wav" 2>/dev/null && echo "done: ${f%.*}.wav"; done'
+alias mp3='for f in *.*; do [[ "$f" == *.mp3 ]] && continue; [[ -f "$f" ]] && ffmpeg -i "$f" -map_metadata 0 -acodec libmp3lame -b:a 320k "${f%.*}.mp3" 2>/dev/null && echo "done: ${f%.*}.mp3"; done'
+alias ytf='yt-dlp -x --audio-format flac --audio-quality 0 --embed-metadata --embed-thumbnail -o "%(title)s.%(ext)s"'
+alias ytv='yt-dlp -f "bv*+ba/b" -S ext:mp4:m4a --merge-output-format mp4'
+alias ogg='for f in *.*; do [[ "$f" == *.ogg ]] && continue; [[ -f "$f" ]] && ffmpeg -i "$f" -map_metadata 0 -c:a libvorbis -qscale:a 10 "${f%.*}.ogg" 2>/dev/null && echo "done: ${f%.*}.ogg"; done'
+alias extract='for f in *.zip; do unar "$f"; done'
+alias rmzip='rm *.zip'
+alias ytm='yt-dlp -x --audio-format m4a --embed-metadata --embed-thumbnail -o "%(title)s.%(ext)s"'
+alias off='sleep 1 && hyprctl dispatch '\''hl.dsp.dpms({ action = "disable" })'\'''
+alias on='hyprctl dispatch '\''hl.dsp.dpms({ action = "enable" })'\'''
+alias mindelete='for d in *｜みんちりえ*/; do [ -d "$d" ] && mv "${d%/}" "${d//｜みんちりえ*/}"; done'
+alias yt='ytfzf'
+alias nixdry='cd /etc/nixos && sudo nixos-rebuild dry-build --flake /etc/nixos#nixos'
+alias nixcheck='nix-instantiate --parse /etc/nixos/configuration.nix >/dev/null && echo "OK"'
+alias nixswitch='cd /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos#nixos'
+alias nixsb='cd /etc/nixos && sudo nixos-rebuild boot --flake /etc/nixos#nixos'
+# ─── Functions ──────────────────────────────────────────────────
+#
+
+unalias search 2>/dev/null
+search() {
+  local json=$(ddgr -r jp-jp --json "$*")
+  echo "$json" | jq -r 'to_entries[] | "\(.key + 1). \(.value.title)\n   \(.value.url)"'
+  printf "\n開く番号を入力: "
+  read num
+  if [[ "$num" =~ ^[0-9]+$ ]]; then
+    local url=$(echo "$json" | jq -r ".[$((num - 1))].url")
+    if [ -n "$url" ] && [ "$url" != "null" ]; then
+      # 本文を抽出してMarkdownに変換し、本文を白で表示
+      rdrview -H "$url" | pandoc -f html -t gfm --wrap=none | glow -p --style "$HOME/.config/glow/search.json"
+    fi
+  fi
+}
+
+
+show() {
+  fzf --preview '
+    mimetype=$(file --mime-type -b {})
+    if [ "${mimetype%%/*}" = "image" ]; then
+      kitty +kitten icat --clear --transfer-mode=memory --stdin=no --unicode-placeholder --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" {} | sed \$d
+    else
+      cat {}
+    fi
+  ' "$@"
+  kitty +kitten icat --clear
+}
+
+m4a() {
+  for f in *.wav *.mp3 *.flac *.ogg; do
+    [ -e "$f" ] || continue
+    ffmpeg -y -i "$f" -map 0 -c:a aac -b:a 192k -c:v copy -disposition:v attached_pic -map_metadata 0 "${f%.*}.m4a" && rm -f -- "$f"
+  done
+}
+
+
+weather(){
+    curl "https://en.wttr.in/$1"
+}
+
+video() {
+    mpv --force-window=yes "$@" &!
+}
+
+back() {
+    wallust run "$@" || return 1
+    cat ~/.config/cava/base.conf ~/.config/cava/cava-colors.conf > ~/.config/cava/config
+}
+
+cover() {
+    local img="$1"
+    if [[ ! -f "$img" ]]; then
+        echo "Error: Image file not found: $img" >&2
+        return 1
+    fi
+
+    local files=( *.flac(N) )
+    local total=${#files[@]}
+    if (( total == 0 )); then
+        echo "Error: No .flac files present in current directory" >&2
+        return 1
+    fi
+
+    local i=1
+    for f in "${files[@]}"; do
+        local percent=$(( i * 100 / total ))
+        printf "[%3d%%] (%d/%d) → %s\n" "$percent" "$i" "$total" "$f"
+        metaflac --remove --block-type=PICTURE "$f"
+        metaflac --import-picture-from="$img" "$f"
+        ((i++))
+    done
+    echo "Done ($total tracks)"
+}
+
+_vpn_wrapper_start() {
+    VPN_LAUNCHED_BY_SCRIPT=0
+    if ! protonvpn status 2>/dev/null | grep -iq "Status: Connected"; then
+        echo "[VPN] Connecting..."
+        if protonvpn connect; then
+            VPN_LAUNCHED_BY_SCRIPT=1
+        else
+            echo "[VPN] Failed to connect." >&2
+            return 1
+        fi
+    else
+        echo "[VPN] Using existing connection."
+    fi
+
+    local ip_info
+    if ip_info=$(curl -s --max-time 3 https://ipinfo.io/json); then
+        if command -v jq >/dev/null 2>&1; then
+            echo "[IP Check] $(echo "$ip_info" | jq -r '"\(.ip) (\(.country) / \(.org))"')"
+        else
+            echo "[IP Check] Connected."
+        fi
+    else
+        echo "[IP Check] Lookup timeout."
+    fi
+}
+
+_vpn_wrapper_stop() {
+    if [[ "${VPN_LAUNCHED_BY_SCRIPT:-0}" -eq 1 ]]; then
+        echo -e "\n[VPN] Disconnecting..."
+        protonvpn disconnect
+        local count=0
+        while protonvpn status 2>/dev/null | grep -iq "Status: Connected"; do
+            sleep 0.5
+            ((count++))
+            ((count >= 10)) && { echo "[VPN] Timeout"; break; }
+        done
+    fi
+    unset VPN_LAUNCHED_BY_SCRIPT
+}
+
+jplay() {
+    if [[ -z "$1" ]]; then
+        echo "Usage: jplay <m3u8_url>" >&2
+        return 1
+    fi
+
+    _vpn_wrapper_start || return 1
+    trap '_vpn_wrapper_stop' EXIT INT TERM
+
+    mpv --no-video \
+        --terminal=yes \
+        --input-terminal=yes \
+        --input-cursor=yes \
+        --term-osd-bar=yes \
+        --force-seekable=yes \
+        --demuxer-max-bytes=500MiB \
+        --stream-lavf-o=reconnect=1 \
+        --stream-lavf-o=reconnect_at_eof=1 \
+        --stream-lavf-o=reconnect_streamed=1 \
+        --http-header-fields="Referer: https://japaneseasmr.com/" \
+        "$1"
+
+    local exit_code=$?
+    trap - EXIT INT TERM
+    _vpn_wrapper_stop
+    return $exit_code
+}
+
+asmr() {
+    local list="mazo https://v.weeab0o.xyz/RJ01473335.m3u8
+futago https://v.weeab0o.xyz/RJ051890.mp3
+jigoku https://v.weeab0o.xyz/RJ260463.mp3
+naedoko https://v.weeab0o.xyz/RJ01541752.m3u8"
+
+
+    local target_url=""
+    if [[ -n "$1" ]]; then
+        target_url=$(echo "$list" | awk -v kw="$1" '$1 == kw {print $2}')
+        if [[ -z "$target_url" ]]; then
+            echo "エラー: キーワード '$1' が見つかりません。" >&2
+            return 1
+        fi
+    else
+        local selected
+        selected=$(echo "$list" | fzf --with-nth=1 --prompt="ASMR Stream > " --height=10 --border)
+        [[ -z "$selected" ]] && return 0
+        target_url=$(echo "$selected" | awk '{print $2}')
+    fi
+
+    jplay "$target_url"
+}
+
+ansi256() {
+     for i in {0..255}; do printf "\e[48;5;${i}m\e[38;5;$([ $i -gt 243 ] || [ $i -gt 123 -a $i -lt 232 ] && echo 0 || echo 15)m %3d \e[0m" "$i"; [ $(((i + 1) % 16)) -eq 0 ] && echo; done
+}
+
+anime() {
+    _vpn_wrapper_start || return 1
+    trap '_vpn_wrapper_stop' EXIT INT TERM
+
+    MPV_FLAGS="--demuxer-max-bytes=500MiB --stream-lavf-o=reconnect=1 --stream-lavf-o=reconnect_at_eof=1 --stream-lavf-o=reconnect_streamed=1" \
+    ani-cli "$@"
+
+    local exit_code=$?
+    trap - EXIT INT TERM
+    _vpn_wrapper_stop
+    return $exit_code
+}
+
+function _study_open() {
+  local subject_dir="$1"
+  local origin_dir="$PWD"
+  local study_base="/mnt/storage/Documents/Study"
+
+  local target_dir=""
+  if [[ -d "./${subject_dir}" ]]; then
+    target_dir="./${subject_dir}"
+  elif [[ -d "${study_base}/${subject_dir}" ]]; then
+    target_dir="${study_base}/${subject_dir}"
+  else
+    echo "error: '$subject_dir'directory not found"
+    return 1
+  fi
+
+  cd "$target_dir" || return 1
+
+  local selected_file
+  selected_file=$(find . -mindepth 1 -type f | sort | fzf --no-sort --prompt="${subject_dir}> ")
+
+  if [[ -n "$selected_file" ]]; then
+
+    local ext="${selected_file##*.}"
+    ext=$(echo "$ext" | tr '[:upper:]' '[:lower:]')
+
+    case "$ext" in
+
+      png|jpg|jpeg|gif|webp|bmp)
+        kitten icat "$selected_file"
+        ;;
+
+      pdf)
+        tdf "$selected_file"
+        ;;
+
+      mp3|wav|flac|m4a|aac|ogg)
+        mpv --no-video \
+         --terminal=yes \
+         --input-terminal=yes \
+         --input-cursor=yes \
+         --term-osd-bar=yes \
+        "$selected_file"
+        ;;
+
+      *)
+        echo "未対応の拡張子です: $selected_file"
+        ;;
+    esac
+  fi
+
+  cd "$origin_dir" || return 1
+}
+
+fuck() {
+    unfunction fuck
+    eval "$(thefuck --alias)"
+    fuck "$@"
+}
+
+
+performance() {
+    case "$1" in
+        over)
+            sudo ryzenadj --stapm-limit=35000 --fast-limit=45000 --slow-limit=35000 --tctl-temp=90
+            echo "TDP: game (35W / tctl 90C)"
+            ;;
+        game)
+            sudo ryzenadj --stapm-limit=25000 --fast-limit=35000 --slow-limit=25000 --tctl-temp=90
+            echo "TDP: game (25W / tctl 90C)"
+            ;;
+        balance)
+            sudo ryzenadj --stapm-limit=15000 --fast-limit=25000 --slow-limit=15000 --tctl-temp=90
+            echo "TDP: balance (15W / tctl 90C)"
+            ;;
+        battery)
+            sudo ryzenadj --stapm-limit=10000 --fast-limit=15000 --slow-limit=10000 --tctl-temp=85
+            echo "TDP: battery (10W / tctl 85C)"
+            ;;
+        status|info)
+            sudo ryzenadj --info
+            ;;
+        *)
+            echo "使い方: performance [game|balance|battery|status]"
+            echo "  over    - キチガイ (35W, tctl 90C)"
+            echo "  game    - ゲーム用 (25W, tctl 90C)"
+            echo "  balance - バランス (15W, tctl 90C)"
+            echo "  battery - バッテリー重視 (10W, tctl 85C)"
+            echo "  status  - 現在の値を表示"
+            ;;
+    esac
+}
+
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
+  --color=bg:-1,fg:255,hl:255 \
+  --color=bg:-1,fg+:255,,hl+:255 \
+  --color=info:255,prompt:255,pointer:255,marker:255,header:255"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/einel256/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+

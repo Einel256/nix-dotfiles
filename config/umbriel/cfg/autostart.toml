@@ -1,0 +1,6 @@
+[general]
+autostart = [
+    "systemctl --user restart xdg-desktop-portal-umbriel.service xdg-desktop-portal-gtk.service xdg-desktop-portal.service",
+    "noctalia",
+    "tailscale up",
+]

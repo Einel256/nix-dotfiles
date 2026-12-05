@@ -1,0 +1,9 @@
+[pyprland]
+plugins = ["scratchpads", "lost_windows"]
+
+[scratchpads.term]
+command = "kitty --class dropterm"
+class = "dropterm"
+size = "60% 50%"
+animation = "fromTop"
+lazy = true
