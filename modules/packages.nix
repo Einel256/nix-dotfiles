@@ -25,6 +25,7 @@
     mpv
     spotify
     pkgs.nerd-fonts.jetbrains-mono
+    vesktop
 
     codex
     opencode
