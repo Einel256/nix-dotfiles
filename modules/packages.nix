@@ -31,6 +31,7 @@
     opencode
     qpwgraph
 
+    clock-rs
     rsync
     tree
     btop
@@ -51,7 +52,6 @@
     unzip
     ncdu
     fastfetch
-    cmatrix
     easyeffects
     neovim
     wget
@@ -59,5 +59,13 @@
     ffmpegthumbnailer
     obs-studio
     obsidian
+
+    asciiquarium
+    cmatrix
+    genact
+    fortune
+    cowsay
+    lolcat
+    cbonsai
   ];
 }
