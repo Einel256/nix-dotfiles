@@ -133,10 +133,26 @@ alias off='sleep 1 && hyprctl dispatch '\''hl.dsp.dpms({ action = "disable" })'\
 alias on='hyprctl dispatch '\''hl.dsp.dpms({ action = "enable" })'\'''
 alias mindelete='for d in *｜みんちりえ*/; do [ -d "$d" ] && mv "${d%/}" "${d//｜みんちりえ*/}"; done'
 alias yt='ytfzf'
+
+# ─── NixOS Management ────────────────────────────────
 alias nixdry='cd /etc/nixos && sudo nixos-rebuild dry-build --flake /etc/nixos#nixos'
-alias nixcheck='nix-instantiate --parse /etc/nixos/configuration.nix >/dev/null && echo "OK"'
+alias nixcheck='cd /etc/nixos && nix flake check --no-build'
 alias nixswitch='cd /etc/nixos && sudo nixos-rebuild switch --flake /etc/nixos#nixos'
-alias nixsb='cd /etc/nixos && sudo nixos-rebuild boot --flake /etc/nixos#nixos'
+alias nixupdate='cd /etc/nixos && nix flake update && sudo nixos-rebuild switch --flake /etc/nixos#nixos'
+alias nixswitchboot='cd /etc/nixos && sudo nixos-rebuild boot --flake /etc/nixos#nixos'
+alias nixrollback='sudo nixos-rebuild switch --rollback'
+
+# ─── Generation Management ───────────────────────────
+alias nixgen='sudo nix-env --profile /nix/var/nix/profiles/system --list-generations'
+alias nixclean='sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5 && sudo nix-collect-garbage'
+
+# ─── Store Management ────────────────────────────────
+alias nixgc='sudo nix-collect-garbage'
+alias nixopt='sudo nix-store --optimise'
+
+alias mtsrv='sshfs -o reconnect,ServerAliveInterval=15 server256@100.88.147.80:/ ~/server'
+alias umtsrv='fusermount -u ~/server'
+
 # ─── Functions ──────────────────────────────────────────────────
 #
 
@@ -414,11 +430,6 @@ performance() {
             ;;
     esac
 }
-
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/einel256/.lmstudio/bin"
-# End of LM Studio CLI section
 
 
 

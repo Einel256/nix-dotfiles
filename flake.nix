@@ -13,6 +13,7 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    artcraft.url = "github:ipeglin/artcraft-nix";
      };
 
   outputs = {
@@ -23,13 +24,14 @@
     umbriel,
     noctalia,
     spicetify-nix,
+    artcraft,
     ...
   }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       specialArgs = {
-        inherit umbriel noctalia spicetify-nix;
+        inherit umbriel noctalia spicetify-nix artcraft;
       };
 
             modules = [

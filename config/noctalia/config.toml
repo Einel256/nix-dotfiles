@@ -52,6 +52,7 @@ order = [ "default" ]
         "wallhaven",
         "bluetooth",
         "notifications",
+        "bar_3",
         "volume",
         "battery",
         "session"
@@ -72,12 +73,12 @@ order = [ "default" ]
     radius_bottom_right = 0
     radius_top_left = 0
     radius_top_right = 0
-    reserve_space = false
+    reserve_space = true
     scale = 1.0
     shadow = true
     show_on_workspace_switch = false
     show_tooltip = true
-    smart_auto_hide = true
+    smart_auto_hide = false
     start = [
         "caffeine",
         "current",
@@ -89,11 +90,11 @@ order = [ "default" ]
         "radio",
         "widget_2",
         "bar",
-        "bar_2",
         "status",
         "updates",
         "nix-monitor",
-        "settings"
+        "settings",
+        "bar_2"
     ]
     thickness = 26
     widget_spacing = 6
@@ -360,9 +361,11 @@ rebooting = []
 session_locked = []
 session_unlocked = []
 shutting_down = []
-started = []
+started = [ "noctalia msg templates-apply" ]
 theme_mode_changed = []
-wallpaper_changed = []
+wallpaper_changed = [
+    "sh -c 'test -n \"$1\" && test -f \"$1\" && kde-material-you-colors --file \"$1\" --dark --manual-fetch' _ \"$NOCTALIA_WALLPAPER_PATH\""
+]
 wifi_disabled = []
 wifi_enabled = []
 
@@ -678,7 +681,14 @@ enabled = [
     "avivbintangaringga/nix-monitor",
     "knyrps/nix-search",
     "dmopp/nixos-updates",
-    "mindnbytes/nix-status"
+    "mindnbytes/nix-status",
+    "noctalia/wallpaper_depth",
+    "ishan0121/wallpaper-deck",
+    "ycf/mawaqit",
+    "felipeartur/ai-usagebar",
+    "raycursive/discord-voice",
+    "0rgl/localsend-plus",
+    "srounce/systemd"
 ]
 
     [[plugins.source]]
@@ -962,7 +972,7 @@ swap_pct_critical_threshold = 80.0
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
 custom_palette = "wallhaven-1qllv3-mc"
-mode = "dark"
+mode = "light"
 pure_black_dark = false
 shell_mode = "follow"
 source = "wallpaper"
@@ -973,17 +983,21 @@ wallpaper_scheme = "m3-content"
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "umbriel" ]
     community_ids = [
-        "codex",
         "spicetify",
         "zen-browser",
         "discord",
         "lazyvim",
+        "neovim",
+        "prismlauncher",
+        "steam",
         "fastfetch",
+        "zathura",
         "fcitx5",
+        "thunar",
         "bat",
+        "eza",
         "fzf",
-        "lazygit",
-        "yazi"
+        "tmux"
     ]
     enable_builtin_templates = true
     enable_community_templates = true
@@ -1028,6 +1042,9 @@ type = "rylos/tailnet:bar"
 [widget.bar_2]
 display_mode = "lyrics"
 type = "noctalia/lyrics:bar"
+
+[widget.bar_3]
+type = "raycursive/discord-voice:bar"
 
 [widget.cat]
 type = "noctalia/bongocat:cat"

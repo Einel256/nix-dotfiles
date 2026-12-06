@@ -2,6 +2,7 @@
   umbriel,
   noctalia,
   spicetify-nix,
+  artcraft,
 ... }:
 
 {
@@ -12,9 +13,12 @@
     umbriel.nixosModules.default
     noctalia.nixosModules.default
     spicetify-nix.nixosModules.default
+    artcraft.nixosModules.default
   ];
 
   system.stateVersion = "26.05";
 
   home-manager.backupFileExtension = "backup";
+
+  programs.artcraft.enable = true;
 }

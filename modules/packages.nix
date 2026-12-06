@@ -47,6 +47,7 @@
     yazi
     efibootmgr
 
+    sshfs
     unzip
     ncdu
     fastfetch

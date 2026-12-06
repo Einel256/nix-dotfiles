@@ -13,7 +13,6 @@
     stateVersion = "26.05";
   };
 
-  programs.home-manager.enable = true;
 
   # ─── Qt ──────────────────────────────────────────────
   home.packages = with pkgs; [
@@ -62,6 +61,8 @@
       download = "${config.home.homeDirectory}/downloads";
       music = "${config.home.homeDirectory}/music";
       pictures = "${config.home.homeDirectory}/pictures";
+      publicShare = "${config.home.homeDirectory}/public";
+      templates = "${config.home.homeDirectory}/templates";
       videos = "${config.home.homeDirectory}/videos";
     };
 
@@ -144,6 +145,7 @@
       migrate_dir "$HOME/ドキュメント" "$HOME/documents"
       migrate_dir "$HOME/ビデオ" "$HOME/videos"
       migrate_dir "$HOME/音楽" "$HOME/music"
+      migrate_dir "$HOME/公開" "$HOME/public"
     '';
 
   # ─── Home Directory Structure ─────────────────────
@@ -154,6 +156,7 @@
         "$HOME/.local/share" \
         "$HOME/.local/state" \
         "$HOME/trpg" \
+        "$HOME/server" \
         "$HOME/projects/personal" \
         "$HOME/projects/systems" \
         "$HOME/projects/programming" \
@@ -171,11 +174,11 @@
       mkdir -p "$HOME/pictures/wallpapers"
 
       ${pkgs.rsync}/bin/rsync -av \
-        /etc/nixos/imeges/avatars/ \
+        /etc/nixos/images/avatars/ \
         "$HOME/pictures/avatars/"
 
       ${pkgs.rsync}/bin/rsync -av \
-        /etc/nixos/imeges/wallpapers/ \
+        /etc/nixos/images/wallpapers/ \
         "$HOME/pictures/wallpapers/"
     '';
 }
