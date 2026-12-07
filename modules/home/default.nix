@@ -69,48 +69,48 @@
     configFile = {
       "starship.toml".source = ./starship.toml;
 
-      hypr.source = ../config/hypr;
-      hypr-rdp.source = ../config/hypr-rdp;
-      lazygit.source = ../config/lazygit;
-      mpd.source = ../config/mpd;
-      nvim.source = ../config/nvim;
-      noctalia.source = ../config/noctalia;
-      rmpc.source = ../config/rmpc;
-      yazi.source = ../config/yazi;
-      thefuck.source = ../config/thefuck;
+      hypr.source = ../../config/hypr;
+      hypr-rdp.source = ../../config/hypr-rdp;
+      lazygit.source = ../../config/lazygit;
+      mpd.source = ../../config/mpd;
+      nvim.source = ../../config/nvim;
+      noctalia.source = ../../config/noctalia;
+      rmpc.source = ../../config/rmpc;
+      yazi.source = ../../config/yazi;
+      thefuck.source = ../../config/thefuck;
 
       # Umbriel
-      "umbriel/config.toml".source = ../config/umbriel/config.toml;
-      "umbriel/outputs.toml".source = ../config/umbriel/outputs.toml;
-      "umbriel/cfg".source = ../config/umbriel/cfg;
-      "umbriel/scripts".source = ../config/umbriel/scripts;
+      "umbriel/config.toml".source = ../../config/umbriel/config.toml;
+      "umbriel/outputs.toml".source = ../../config/umbriel/outputs.toml;
+      "umbriel/cfg".source = ../../config/umbriel/cfg;
+      "umbriel/scripts".source = ../../config/umbriel/scripts;
 
 
       "kitty/kitty.conf".source =
-          ../config/kitty/kitty.conf;
+          ../../config/kitty/kitty.conf;
       "kitty/search.py".source =
-          ../config/kitty/search.py;
+          ../../config/kitty/search.py;
        "kitty/scroll_mark.py".source =
-          ../config/kitty/scroll_mark.py;
+          ../../config/kitty/scroll_mark.py;
 
        # CAVA
-"cava/config".source = ../config/cava/config;
+"cava/config".source = ../../config/cava/config;
 
 # Shaders
-"cava/shaders/bar_spectrum.frag".source = ../config/cava/shaders/bar_spectrum.frag;
-"cava/shaders/eye_of_phi.frag".source = ../config/cava/shaders/eye_of_phi.frag;
-"cava/shaders/northern_lights.frag".source = ../config/cava/shaders/northern_lights.frag;
-"cava/shaders/orion_circle.frag".source = ../config/cava/shaders/orion_circle.frag;
-"cava/shaders/orion_circle_rotate.frag".source = ../config/cava/shaders/orion_circle_rotate.frag;
-"cava/shaders/orion_saturn_core.frag".source = ../config/cava/shaders/orion_saturn_core.frag;
-"cava/shaders/orion_saturn_subring.frag".source = ../config/cava/shaders/orion_saturn_subring.frag;
-"cava/shaders/pass_through.vert".source = ../config/cava/shaders/pass_through.vert;
-"cava/shaders/spectrogram.frag".source = ../config/cava/shaders/spectrogram.frag;
-"cava/shaders/winamp_line_style_spectrum.frag".source = ../config/cava/shaders/winamp_line_style_spectrum.frag;
+"cava/shaders/bar_spectrum.frag".source = ../../config/cava/shaders/bar_spectrum.frag;
+"cava/shaders/eye_of_phi.frag".source = ../../config/cava/shaders/eye_of_phi.frag;
+"cava/shaders/northern_lights.frag".source = ../../config/cava/shaders/northern_lights.frag;
+"cava/shaders/orion_circle.frag".source = ../../config/cava/shaders/orion_circle.frag;
+"cava/shaders/orion_circle_rotate.frag".source = ../../config/cava/shaders/orion_circle_rotate.frag;
+"cava/shaders/orion_saturn_core.frag".source = ../../config/cava/shaders/orion_saturn_core.frag;
+"cava/shaders/orion_saturn_subring.frag".source = ../../config/cava/shaders/orion_saturn_subring.frag;
+"cava/shaders/pass_through.vert".source = ../../config/cava/shaders/pass_through.vert;
+"cava/shaders/spectrogram.frag".source = ../../config/cava/shaders/spectrogram.frag;
+"cava/shaders/winamp_line_style_spectrum.frag".source = ../../config/cava/shaders/winamp_line_style_spectrum.frag;
 
 # Static themes
-"cava/themes/solarized_dark".source = ../config/cava/themes/solarized_dark;
-"cava/themes/tricolor".source = ../config/cava/themes/tricolor;
+"cava/themes/solarized_dark".source = ../../config/cava/themes/solarized_dark;
+"cava/themes/tricolor".source = ../../config/cava/themes/tricolor;
 
     };
   };

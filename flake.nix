@@ -60,7 +60,7 @@
               inherit spicetify-nix;
             };
 
-            users.einel256 = import ./modules/homeManager.nix;
+            users.einel256 = import ./modules/home;
           };
         }
       ];

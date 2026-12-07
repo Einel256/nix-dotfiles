@@ -20,12 +20,12 @@
 
       style = {
         wallpapers = [
-          ../config/limine/1.png
-          ../config/limine/2.jpg
-          ../config/limine/3.jpg
-          ../config/limine/4.jpg
-          ../config/limine/5.jpg
-          ../config/limine/6.jpg
+          ../../config/limine/1.png
+          ../../config/limine/2.jpg
+          ../../config/limine/3.jpg
+          ../../config/limine/4.jpg
+          ../../config/limine/5.jpg
+          ../../config/limine/6.jpg
         ];
 
         wallpaperStyle = "stretched";
