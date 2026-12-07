@@ -181,4 +181,5 @@
         /etc/nixos/images/wallpapers/ \
         "$HOME/pictures/wallpapers/"
     '';
+
 }

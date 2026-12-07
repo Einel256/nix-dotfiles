@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
+  nixpkgs.overlays = [ inputs.nix-meltype.overlays.default ];
+
   # ─── Timezone ──────────────────────────────────────
   time.timeZone = "Asia/Tokyo";
 
@@ -26,13 +28,17 @@
     enable = true;
     type = "fcitx5";
 
-    fcitx5.addons = with pkgs; [
-      fcitx5-mozc
-      fcitx5-gtk
+     fcitx5.addons = [
+      pkgs.fcitx5-mozc
+      pkgs.fcitx5-gtk
+      pkgs.fcitx5-meltype
     ];
+
+    fcitx5.waylandFrontend = true;
   };
 
   environment.sessionVariables = {
+    GTK_IM_MODULE = "fcitx";
     QT_IM_MODULE = "fcitx";
     XMODIFIERS = "@im=fcitx";
   };

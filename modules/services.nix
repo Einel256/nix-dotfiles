@@ -39,7 +39,14 @@
      "vm.vfs_cache_pressure" = 100;
      "vm.dirty_ratio" = 10;
      "vm.dirty_background_ratio" = 5;
+
+     "kernel.core_pattern" = "|/run/current-system/sw/bin/false";
   };
+
+  security.pam.loginLimits = [
+    { domain = "*"; type = "hard"; item = "core"; value = "0"; }
+    { domain = "*"; type = "soft"; item = "core"; value = "0"; }
+  ];
 
   services.auto-cpufreq.enable = true;
   services.auto-cpufreq.settings = {

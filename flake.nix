@@ -14,9 +14,13 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     artcraft.url = "github:ipeglin/artcraft-nix";
+    nix-meltype = {
+      url = "github:aster-void/nix-meltype";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
      };
 
-  outputs = {
+  outputs = inputs @ {
     self,
     nixpkgs,
     nixpkgs-unstable,
@@ -31,7 +35,7 @@
       system = "x86_64-linux";
 
       specialArgs = {
-        inherit umbriel noctalia spicetify-nix artcraft;
+        inherit inputs umbriel noctalia spicetify-nix artcraft;
       };
 
             modules = [
