@@ -2,7 +2,6 @@
 { pkgs, ... }:
 
 {
-  # ─── Bootloader ──────────────────────────────────────
 
   boot.loader = {
     systemd-boot.enable = false;
@@ -16,7 +15,6 @@
       maxGenerations = 5;
       enableEditor = false;
 
-      # ─── Appearance ──────────────────────────────────
 
       style = {
         wallpapers = [
@@ -46,15 +44,11 @@
         };
       };
 
-      # ─── Additional Configuration ────────────────────
-
       extraConfig = ''
         verbose: yes
         terse: yes
         remember_last_entry: yes
       '';
-
-      # ─── Windows Boot Entry ──────────────────────────
 
       extraEntries = ''
          /Windows Boot Manager
@@ -63,8 +57,6 @@
       '';
     };
   };
-
-  # ─── Linux Kernel ───────────────────────────────────
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 }

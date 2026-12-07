@@ -19,6 +19,7 @@
 
     max-jobs = 1;
     cores = 2;
+    auto-optimise-store = true;
   };
 
   nix.gc = {

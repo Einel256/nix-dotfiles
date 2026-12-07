@@ -17,7 +17,13 @@
 
   programs.firefox.enable = true;
 
-  programs.steam.enable = true;
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+    localNetworkGameTransfers.openFirewall = true;
+  };
+  programs.gamemode.enable = true;
 
   programs.umbriel.enable = true;
 
@@ -26,7 +32,10 @@
     recommendedServices.enable = true;
   };
 
-  hardware.graphics.enable32Bit = true;
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
 }
