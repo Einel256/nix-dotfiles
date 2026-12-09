@@ -399,36 +399,62 @@ fuck() {
 }
 
 
+# ─── Ryzen Performance Profiles ─────────────────────────
+
 performance() {
-    case "$1" in
+    local profile="$1"
+    local epp_path="/sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference"
+    local epp=""
+
+    case "$profile" in
         over)
-            sudo ryzenadj --stapm-limit=35000 --fast-limit=45000 --slow-limit=35000 --tctl-temp=90
-            echo "TDP: game (35W / tctl 90C)"
+            sudo ryzenadj --stapm-limit=35000 --fast-limit=45000 --slow-limit=35000 --tctl-temp=90 &&
+                epp="performance" &&
+                echo "Performance: OVER (35W / 45W / 35W, 90°C)"
             ;;
+
         game)
-            sudo ryzenadj --stapm-limit=25000 --fast-limit=35000 --slow-limit=25000 --tctl-temp=90
-            echo "TDP: game (25W / tctl 90C)"
+            sudo ryzenadj --stapm-limit=25000 --fast-limit=35000 --slow-limit=25000 --tctl-temp=90 &&
+                epp="balance_performance" &&
+                echo "Performance: GAME (25W / 35W / 25W, 90°C)"
             ;;
+
         balance)
-            sudo ryzenadj --stapm-limit=15000 --fast-limit=25000 --slow-limit=15000 --tctl-temp=90
-            echo "TDP: balance (15W / tctl 90C)"
+            sudo ryzenadj --stapm-limit=15000 --fast-limit=25000 --slow-limit=15000 --tctl-temp=90 &&
+                epp="balance_power" &&
+                echo "Performance: BALANCE (15W / 25W / 15W, 90°C)"
             ;;
+
         battery)
-            sudo ryzenadj --stapm-limit=10000 --fast-limit=15000 --slow-limit=10000 --tctl-temp=85
-            echo "TDP: battery (10W / tctl 85C)"
+            sudo ryzenadj --stapm-limit=10000 --fast-limit=15000 --slow-limit=10000 --tctl-temp=85 &&
+                epp="power" &&
+                echo "Performance: BATTERY (10W / 15W / 10W, 85°C)"
             ;;
+
         status|info)
             sudo ryzenadj --info
+            echo
+            echo "CPU EPP: $(cat "$epp_path" 2>/dev/null || echo unavailable)"
+            return
             ;;
+
         *)
-            echo "使い方: performance [game|balance|battery|status]"
-            echo "  over    - キチガイ (35W, tctl 90C)"
-            echo "  game    - ゲーム用 (25W, tctl 90C)"
-            echo "  balance - バランス (15W, tctl 90C)"
-            echo "  battery - バッテリー重視 (10W, tctl 85C)"
-            echo "  status  - 現在の値を表示"
+            echo "Usage: performance [over|game|balance|battery|status]"
+            echo "  over    - 35W / 45W / 35W, 90°C"
+            echo "  game    - 25W / 35W / 25W, 90°C"
+            echo "  balance - 15W / 25W / 15W, 90°C"
+            echo "  battery - 10W / 15W / 10W, 85°C"
+            echo "  status  - Show current settings"
+            return 1
             ;;
     esac
+
+    if [[ -n "$epp" ]]; then
+        if [[ -w "$epp_path" ]]; then
+            echo "$epp" | sudo tee "$epp_path" >/dev/null &&
+                echo "CPU EPP: $epp"
+        else
+            echo "Warning: Cannot access CPU EPP: $epp_path"
+        fi
+    fi
 }
-
-

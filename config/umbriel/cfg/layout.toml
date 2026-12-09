@@ -1,6 +1,6 @@
 # Layout algorithm: "scrolling", "dwindle", or "master".
 [layout]
-mode = "scrolling"
+mode = "dwindle"
 gap = 0
 extent_presets = [0.333, 0.5, 0.667]
 

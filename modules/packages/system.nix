@@ -8,5 +8,6 @@
     pciutils
     usbutils
     efibootmgr
+    ryzenadj
   ];
 }

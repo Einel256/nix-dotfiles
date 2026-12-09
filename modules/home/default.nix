@@ -72,13 +72,11 @@
 
       hypr.source = ../../config/hypr;
       hypr-rdp.source = ../../config/hypr-rdp;
-      lazygit.source = ../../config/lazygit;
       mpd.source = ../../config/mpd;
       nvim.source = ../../config/nvim;
       noctalia.source = ../../config/noctalia;
       rmpc.source = ../../config/rmpc;
       yazi.source = ../../config/yazi;
-      thefuck.source = ../../config/thefuck;
 
       # Umbriel
       "umbriel/config.toml".source = ../../config/umbriel/config.toml;

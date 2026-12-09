@@ -20,6 +20,7 @@
       };
     zen-browser.url = "github:joegoldin/zen-bonsai-browser";
     luciole.url = "github:noctalia-dev/luciole/cachix";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs = inputs @ {
@@ -31,13 +32,14 @@
     noctalia,
     spicetify-nix,
     artcraft,
+    nix-cachyos-kernel,
     ...
   }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       specialArgs = {
-        inherit inputs umbriel noctalia spicetify-nix artcraft ;
+        inherit inputs umbriel noctalia spicetify-nix artcraft nix-cachyos-kernel;
       };
 
             modules = [
@@ -46,6 +48,7 @@
 
         {
           nixpkgs.overlays = [
+            nix-cachyos-kernel.overlays.pinned
             (final: prev: {
               unstable = import nixpkgs-unstable {
                 system = "x86_64-linux";

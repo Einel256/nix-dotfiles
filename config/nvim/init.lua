@@ -22,4 +22,13 @@ require("lazy").setup({
         { import = "plugins" },
     },
     checker = { enabled = true },
+    -- config is Nix-managed (read-only); keep lockfile in writable state dir
+    lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json",
 })
+vim.opt.termguicolors = false
+vim.cmd.colorscheme("vim")
+
+-- 背景色を透過させる
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })

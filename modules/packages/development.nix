@@ -12,5 +12,7 @@
     nixfmt-rfc-style
     codex
     opencode
+    nodejs
+    python3
   ];
 }
