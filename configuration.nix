@@ -1,4 +1,5 @@
 {
+  inputs,
   umbriel,
   noctalia,
   spicetify-nix,
@@ -12,6 +13,7 @@
 
     umbriel.nixosModules.default
     noctalia.nixosModules.default
+    inputs.luciole.nixosModules.default
     spicetify-nix.nixosModules.default
     artcraft.nixosModules.default
   ];
@@ -21,4 +23,8 @@
   home-manager.backupFileExtension = "backup";
 
   programs.artcraft.enable = true;
+
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
+
 }

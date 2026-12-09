@@ -4,6 +4,7 @@
 {
   imports = [
     ./spicetify.nix
+    ./umbriel.nix
   ];
 
   # ─── Home ──────────────────────────────────────────
@@ -82,7 +83,18 @@
       # Umbriel
       "umbriel/config.toml".source = ../../config/umbriel/config.toml;
       "umbriel/outputs.toml".source = ../../config/umbriel/outputs.toml;
-      "umbriel/cfg".source = ../../config/umbriel/cfg;
+      "umbriel/cfg/animation.toml".source = ../../config/umbriel/cfg/animation.toml;
+      "umbriel/cfg/appearance.toml".source = ../../config/umbriel/cfg/appearance.toml;
+      "umbriel/cfg/autostart.toml".source = ../../config/umbriel/cfg/autostart.toml;
+      "umbriel/cfg/events.toml".source = ../../config/umbriel/cfg/events.toml;
+      "umbriel/cfg/hot-corners.toml".source = ../../config/umbriel/cfg/hot-corners.toml;
+      "umbriel/cfg/input.toml".source = ../../config/umbriel/cfg/input.toml;
+      "umbriel/cfg/layer-rule.toml".source = ../../config/umbriel/cfg/layer-rule.toml;
+      "umbriel/cfg/layout.toml".source = ../../config/umbriel/cfg/layout.toml;
+      "umbriel/cfg/outputs.toml".source = ../../config/umbriel/cfg/outputs.toml;
+      "umbriel/cfg/overview.toml".source = ../../config/umbriel/cfg/overview.toml;
+      "umbriel/cfg/rules.toml".source = ../../config/umbriel/cfg/rules.toml;
+      "umbriel/cfg/workspaces.toml".source = ../../config/umbriel/cfg/workspaces.toml;
       "umbriel/scripts".source = ../../config/umbriel/scripts;
 
 

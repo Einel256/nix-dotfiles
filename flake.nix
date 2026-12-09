@@ -17,8 +17,10 @@
     nix-meltype = {
       url = "github:aster-void/nix-meltype";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-     };
+      };
+    zen-browser.url = "github:joegoldin/zen-bonsai-browser";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+  };
 
   outputs = inputs @ {
     self,
@@ -35,7 +37,7 @@
       system = "x86_64-linux";
 
       specialArgs = {
-        inherit inputs umbriel noctalia spicetify-nix artcraft;
+        inherit inputs umbriel noctalia spicetify-nix artcraft ;
       };
 
             modules = [

@@ -12,5 +12,6 @@
     ./archives.nix
     ./fonts.nix
     ./fun.nix
+    ./gaming.nix
   ];
 }

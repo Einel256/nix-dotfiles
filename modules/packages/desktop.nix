@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -13,5 +13,19 @@
     fastfetch
     obsidian
     vesktop
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-bonsai-browser-unwrapped
+    (pkgs.makeDesktopItem {
+      name = "zen-bonsai-browser";
+      desktopName = "Zen Bonsai Browser";
+      exec = "zen %U";
+      terminal = false;
+      type = "Application";
+      categories = [ "Network" "WebBrowser" ];
+      mimeTypes = [
+        "text/html"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+      ];
+    })
   ];
 }

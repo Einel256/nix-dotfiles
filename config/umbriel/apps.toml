@@ -1,0 +1,11 @@
+# Umbriel keybindで起動するアプリ
+# keybinds.toml の @...@ プレースホルダに対応する値
+# 変更後は nixos-rebuild switch (または home-manager switch) で反映
+
+terminal = "kitty"
+browser = "zen-browser || zen"
+file_manager = "luciole"
+editor = "kitty -e nvim"
+settings = "noctalia msg settings-toggle"
+system_monitor = "kitty -1 fish -c btop"
+audio_mixer = "pavucontrol-qt || pavucontrol"

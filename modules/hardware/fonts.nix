@@ -6,6 +6,7 @@ let
     find ${../../fonts} -type f -iname '*.ttf' \
       -exec cp -t $out/share/fonts/truetype {} +
   '';
+
 in
 {
   fonts.packages = with pkgs; [

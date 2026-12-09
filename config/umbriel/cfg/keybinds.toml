@@ -1,18 +1,19 @@
+# アプリ起動コマンドは ../apps.toml で編集（@...@ プレースホルダを置換）
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Return" = { action = "spawn @terminal@", repeat = false }
 "Mod+R" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "spawn noctalia msg settings-toggle"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+T" = { action = "spawn kitty", repeat = false }
-"Mod+E" = { action = "spawn $HOME/.config/hypr/hyprland/scripts/launch_first_available.sh 'dolphin' 'nautilus' 'nemo' 'thunar' 'kitty -1 fish -c yazi'", repeat = false }
-"Mod+Z" = { action = "spawn $HOME/.config/hypr/hyprland/scripts/launch_first_available.sh 'kate' 'antigravity' 'code' 'codium' 'cursor' 'zed' 'zedit' 'zeditor' 'gnome-text-editor' 'emacs' 'command -v nvim && kitty -1 nvim' 'command -v micro && kitty -1 micro'", repeat = false }
-"Mod+I" = { action = "spawn gnome-control-center", repeat = false }
-"Ctrl+Shift+Escape" = { action = "spawn kitty -1 fish -c btop", repeat = false }
-"Ctrl+Mod+X" = { action = "spawn pavucontrol-qt || pavucontrol", repeat = false }
-"Mod+B" = { action = "spawn zen-browser || zen", repeat = false }
+"Mod+T" = { action = "spawn @terminal@", repeat = false }
+"Mod+E" = { action = "spawn @fileManager@", repeat = false }
+"Mod+Z" = { action = "spawn @editor@", repeat = false }
+"Mod+I" = { action = "spawn @settings@", repeat = false }
+"Ctrl+Shift+Escape" = { action = "spawn @systemMonitor@", repeat = false }
+"Ctrl+Mod+X" = { action = "spawn @audioMixer@", repeat = false }
+"Mod+B" = { action = "spawn @browser@", repeat = false }
 "Mod+Grave" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Tab" = { action = "spawn loginctl lock-session", repeat = false }
 "Ctrl+Shift+Alt+Mod+Delete" = { action = "spawn systemctl poweroff || loginctl poweroff", repeat = false }
