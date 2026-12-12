@@ -9,5 +9,8 @@
     cowsay
     lolcat
     cbonsai
+    figlet
+    rig
+    bsdgames
   ];
 }

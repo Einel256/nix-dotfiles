@@ -15,17 +15,7 @@
     noto-fonts-cjk-serif
   ];
 
-  programs.firefox.enable = true;
-
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true;
-  };
-  programs.gamemode.enable = true;
-
-  programs.umbriel.enable = true;
+   programs.umbriel.enable = true;
 
   programs.noctalia = {
     enable = true;

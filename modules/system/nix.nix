@@ -19,14 +19,20 @@
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
     ];
 
-    max-jobs = 1;
+     max-jobs = 1;
     cores = 16;
     auto-optimise-store = true;
-  };
+};
 
   nix.gc = {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 7d";
-  };
+    };
+  
+  programs.nix-ld.enable = true;
+  programs.appimage = {
+    enable = true;
+    binfmt = true; 
+};
 }

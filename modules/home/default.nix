@@ -5,6 +5,7 @@
   imports = [
     ./spicetify.nix
     ./umbriel.nix
+    ./doki-mod-manager.nix
   ];
 
   # ─── Home ──────────────────────────────────────────
