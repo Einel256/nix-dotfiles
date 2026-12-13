@@ -14,5 +14,7 @@
     opencode
     nodejs
     python3
+    nvd
+    nix-output-monitor
   ];
 }

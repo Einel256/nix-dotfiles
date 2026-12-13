@@ -15,5 +15,7 @@
     pwvucontrol
     obs-studio
     spotify
+    imv
+    zathura
   ];
 }

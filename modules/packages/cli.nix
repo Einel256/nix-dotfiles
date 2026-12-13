@@ -14,5 +14,7 @@
     ncdu
     tldr
     pay-respects
+    nix-index
+    comma
   ];
 }

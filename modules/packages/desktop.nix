@@ -13,6 +13,7 @@
     fastfetch
     obsidian
     vesktop
+    brave
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-bonsai-browser-unwrapped
     (pkgs.makeDesktopItem {
       name = "zen-bonsai-browser";
