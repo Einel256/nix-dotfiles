@@ -83,6 +83,8 @@
       nvim.source = ../../config/nvim;
       noctalia.source = ../../config/noctalia;
       rmpc.source = ../../config/rmpc;
+      wayfire.source = ../../config/wayfire;
+      "wayfire.ini".source = ../../config/wayfire/wayfire.ini;
       yazi.source = ../../config/yazi;
 
       # Umbriel
