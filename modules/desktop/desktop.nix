@@ -4,16 +4,6 @@
   services.xserver.enable = true;
 
   services.desktopManager.plasma6.enable = true;
-  services.desktopManager.gnome.enable = true;
-  services.desktopManager.cosmic.enable = true;
-
-  programs.wayfire = {
-    enable = true;
-    plugins = with pkgs.wayfirePlugins; [
-      wf-shell
-      wayfire-plugins-extra
-    ];
-  };
 
   programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
@@ -27,7 +17,7 @@
     noto-fonts-cjk-serif
   ];
 
-   programs.umbriel.enable = true;
+  programs.umbriel.enable = true;
 
   programs.noctalia = {
     enable = true;

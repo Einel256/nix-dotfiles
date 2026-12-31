@@ -25,6 +25,13 @@
   home.sessionVariables = {
   QT_QPA_PLATFORMTHEME = "kde";
   };
+
+  # Keep npm global installs out of the read-only /nix/store.
+  home.sessionPath = [ "${config.home.homeDirectory}/.local/npm/bin" ];
+  home.file.".npmrc".text = ''
+    prefix=${config.home.homeDirectory}/.local/npm
+  '';
+
   # ─── Shell ─────────────────────────────────────────
   programs.zsh = {
     enable = true;
@@ -83,8 +90,6 @@
       nvim.source = ../../config/nvim;
       noctalia.source = ../../config/noctalia;
       rmpc.source = ../../config/rmpc;
-      wayfire.source = ../../config/wayfire;
-      "wayfire.ini".source = ../../config/wayfire/wayfire.ini;
       yazi.source = ../../config/yazi;
 
       # Umbriel

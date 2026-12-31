@@ -19,8 +19,7 @@
 
     extraConfig.pipewire."99-hires-audio" = {
       "context.properties" = {
-        "default.clock.rate" = 192000;
-        "default.clock.allowed-rates" = [ 44100 48000 88200 96000 176400 192000 ];
+        # Let PipeWire negotiate a device-compatible sample rate.
         "default.clock.quantum" = 1024;
         "default.clock.min-quantum" = 256;
         "default.clock.max-quantum" = 8192;
@@ -55,6 +54,8 @@
       };
       "10-bluez" = {
         "monitor.bluez.properties" = {
+          # Prefer aptX when available, then LDAC, while keeping common fallbacks.
+          "override.bluez5.codecs" = [ "aptx" "aptx_hd" "aptx_ll" "aptx_ll_duplex" "ldac" "aac" "sbc_xq" "sbc" ];
           "bluez5.enable-sbc-xq" = true;
           "bluez5.enable-msbc" = true;
           "bluez5.enable-hw-volume" = true;

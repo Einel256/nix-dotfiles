@@ -4,6 +4,7 @@
 # ─── Environment & PATH ──────────────────────────────
 typeset -U path PATH
 path=(
+  "$HOME/.local/npm/bin"
   /run/current-system/sw/bin/zsh
   "$HOME/.local/bin"
   "$HOME/.cargo/bin"

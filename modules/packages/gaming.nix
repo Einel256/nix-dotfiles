@@ -7,6 +7,7 @@
     osu-lazer
     (pkgs.callPackage ./doki-mod-manager.nix { })
     steam-run
+    prismlauncher
   ];
 
  programs.steam = {
